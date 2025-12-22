@@ -1,0 +1,65 @@
+type Client {
+  id: ID!
+  name: String!
+  age: Int!
+  documents: [Document!]!
+  relatives: [Relative!]!
+}
+
+type Document {
+  id: ID!
+  type: String!
+  number: String!
+  issueDate: String!
+  expiryDate: String!
+}
+
+type Relative {
+  id: ID!
+  relationType: String!
+  name: String!
+  age: Int!
+}
+
+
+type Query {
+  client(id: ID!): Client
+  clients: [Client!]
+}
+
+
+
+
+
+
+# -----
+
+
+
+
+
+
+
+query GetClients {
+  clients
+}
+
+query GetClient($id: ID!) {
+  client(id: $id) {
+    id
+    name
+    age
+  }
+}
+
+query GetDocuments($id: ID!) {
+  client(id: $id) {
+    documents
+  }
+}
+
+query GetRelatives($id: ID!) {
+  client(id: $id) {
+    relatives
+  }
+}
