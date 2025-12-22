@@ -1,0 +1,21 @@
+Name:                                                     scaletestapp-hpa
+Namespace:                                                insuretech
+Labels:                                                   <none>
+Annotations:                                              <none>
+CreationTimestamp:                                        Sun, 21 Dec 2025 10:57:15 +0500
+Reference:                                                Deployment/scaletestapp
+Metrics:                                                  ( current / target )
+  resource memory on pods  (as a percentage of request):  67% (6944Ki) / 80%
+Min replicas:                                             1
+Max replicas:                                             10
+Deployment pods:                                          2 current / 2 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:
+  Type     Reason                        Age                 From                       Message
+  ----     ------                        ----                ----                       -------
+  Normal   SuccessfulRescale             76s                 horizontal-pod-autoscaler  New size: 2; reason: memory resource utilization (percentage of request) above target
