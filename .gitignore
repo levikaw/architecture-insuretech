@@ -1,0 +1,5 @@
+.DS_Store
+locustfile.py
+.venv
+*.xml
+Task 5/swagger.yaml
